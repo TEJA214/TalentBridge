@@ -1,0 +1,49 @@
+
+extends layout
+
+block content
+    .page-title
+        h1 Create Opportunity
+        p Post a new internship opportunity for students.
+
+    .opportunity-card
+        form(action="/employer/opportunities/create" method="POST")
+
+            label(for="title") Opportunity Title
+            input(
+                type="text"
+                id="title"
+                name="title"
+                placeholder="e.g. Software Developer Intern"
+                required
+            )
+
+            label(for="description") Job Description
+            textarea(
+                id="description"
+                name="description"
+                rows="6"
+                placeholder="Enter responsibilities and requirements..."
+                required
+            )
+
+            label(for="location") Location
+            input(
+                type="text"
+                id="location"
+                name="location"
+                placeholder="e.g. London, UK"
+                required
+            )
+
+            label(for="deadline") Application Deadline
+            input(
+                type="date"
+                id="deadline"
+                name="deadline"
+                required
+            )
+
+            button(type="submit") Publish Opportunity
+
+    a(href="/employer/dashboard") Back to Dashboard

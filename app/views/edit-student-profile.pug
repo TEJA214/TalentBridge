@@ -1,0 +1,79 @@
+
+extends layout
+
+block content
+    .page-title
+        h1 Edit My Profile
+        p Update your personal and academic information.
+
+    .opportunity-card
+        form(action="/student/update-profile" method="POST")
+
+            label(for="name") Full Name
+            input(
+                type="text"
+                id="name"
+                name="name"
+                value=student.name
+                required
+            )
+
+            label(for="email") Email Address
+            input(
+                type="email"
+                id="email"
+                name="email"
+                value=student.email
+                required
+            )
+
+            label(for="phone") Phone Number
+            input(
+                type="text"
+                id="phone"
+                name="phone"
+                value=student.phone
+            )
+
+            label(for="education") Education
+            input(
+                type="text"
+                id="education"
+                name="education"
+                value=student.education
+            )
+
+            label(for="department") Department
+            input(
+                type="text"
+                id="department"
+                name="department"
+                value=student.department
+            )
+
+            label(for="university") University
+            input(
+                type="text"
+                id="university"
+                name="university"
+                value=student.university
+            )
+
+            label(for="location") Location
+            input(
+                type="text"
+                id="location"
+                name="location"
+                value=student.location
+            )
+
+            label(for="bio") About Me
+            textarea(
+                id="bio"
+                name="bio"
+                rows="5"
+            )= student.bio
+
+            button(type="submit") Save Changes
+
+            a(href="/student/profile") Cancel

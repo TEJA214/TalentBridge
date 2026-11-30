@@ -1,0 +1,49 @@
+
+extends layout
+
+block content
+    .page-title
+        h1 Edit Opportunity
+        p Update your existing internship information.
+
+    .opportunity-card
+        form(action="/employer/opportunities/edit/" + opportunity.opportunity_id method="POST")
+
+            label(for="title") Opportunity Title
+            input(
+                type="text"
+                id="title"
+                name="title"
+                value=opportunity.title
+                required
+            )
+
+            label(for="description") Job Description
+            textarea(
+                id="description"
+                name="description"
+                rows="6"
+                required
+            )= opportunity.description
+
+            label(for="location") Location
+            input(
+                type="text"
+                id="location"
+                name="location"
+                value=opportunity.location
+                required
+            )
+
+            label(for="deadline") Application Deadline
+            input(
+                type="date"
+                id="deadline"
+                name="deadline"
+                value=opportunity.formatted_deadline
+                required
+            )
+
+            button(type="submit") Save Changes
+
+    a(href="/employer/dashboard") Back to Dashboard

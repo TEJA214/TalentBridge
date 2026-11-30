@@ -1,0 +1,54 @@
+extends layout
+
+block content
+    .page-title
+        h1 Employer Dashboard
+        p Welcome back, #{employer.company_name}
+
+    .dashboard-grid
+        .opportunity-card
+            h3 Total Opportunities
+            h2= opportunities.length
+
+        .opportunity-card
+            h3 Open Opportunities
+            h2= openOpportunities
+
+        .opportunity-card
+            h3 Total Applications
+            h2= applications.length
+
+        .opportunity-card
+            h3 Closed Opportunities
+            h2= opportunities.filter(o => o.status === "closed").length
+
+    h2 Company Profile
+
+    .opportunity-card
+        h3= employer.company_name
+        p= employer.company_description
+
+    h2 My Opportunities
+
+    a.apply-button(href="/employer/opportunities/new") + Create Opportunity
+
+    if opportunities.length > 0
+        each opportunity in opportunities
+            .opportunity-card
+                h3= opportunity.title
+                p= opportunity.description
+                p Location: #{opportunity.location}
+                p Status: #{opportunity.status}
+
+                .opportunity-actions
+                    a.edit-button(href="/employer/opportunities/edit/" + opportunity.opportunity_id) Edit
+
+                    if opportunity.status === "open"
+                        form(action="/employer/opportunities/close/" + opportunity.opportunity_id method="POST")
+                            button.close-button(type="submit") Close
+
+                    form(action="/employer/opportunities/delete/" + opportunity.opportunity_id method="POST" onsubmit="return confirm('Are you sure you want to delete this opportunity?')")
+                        button.close-button(type="submit") Delete
+
+    else
+        p You have not posted any opportunities yet.

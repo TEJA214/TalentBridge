@@ -1,4 +1,3 @@
-
 extends layout
 
 block content
@@ -11,14 +10,20 @@ block content
             .opportunity-card
                 h3= opportunity.title
                 p= opportunity.description
+
                 p
                     strong Location:
                     |  #{opportunity.location}
+
                 p
                     strong Deadline:
-                    |  #{opportunity.deadline}
+                    |  #{new Date(opportunity.deadline).toLocaleDateString('en-GB')}
+
                 p
                     strong Status:
                     |  #{opportunity.status}
+
+                if user && user.role === "student" && opportunity.status === "open"
+                    a.apply-button(href="/applications/new/" + opportunity.opportunity_id) Apply Now
     else
         p No opportunities available.

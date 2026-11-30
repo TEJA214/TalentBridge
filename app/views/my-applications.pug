@@ -1,0 +1,36 @@
+
+extends layout
+
+block content
+    .page-title
+        h1 My Applications
+        p Track the opportunities you have applied for.
+
+    if applications.length
+        .dashboard-grid
+            each application in applications
+                .opportunity-card
+                    h3= application.title
+
+                    p
+                        strong Company:
+                        |  #{application.company}
+
+                    p
+                        strong Applied Date:
+                        |  #{application.application_date}
+
+                    p
+                        strong Status:
+                        |  #{application.application_status}
+
+                    a(href="/student/dashboard") Back to Dashboard
+    else
+        .opportunity-card
+            h3 No Applications Yet
+            p You have not submitted any applications.
+
+            a(href="/opportunities") Browse Opportunities
+
+    p
+        a(href="/student/dashboard") Back to Dashboard

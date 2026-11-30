@@ -1,0 +1,18 @@
+extends layout
+
+block content
+    h1 Login to TalentBridge
+
+    .opportunity-card
+        form(action="/login" method="POST")
+
+            label Email
+            input(type="email" name="email" required)
+
+            label Password
+            input(type="password" name="password" required)
+
+            button(type="submit") Login
+
+        p Don't have an account?
+        a(href="/register") Register

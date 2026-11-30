@@ -1,4 +1,3 @@
-
 doctype html
 html
     head
@@ -14,10 +13,21 @@ html
 
             nav
                 a(href="/") Home
-                a(href="/db_test") Opportunities
-                a(href="/applications") Applications
-                a(href="/student/dashboard") Student Dashboard
-                a(href="/employer/dashboard") Employer Dashboard
+                a(href="/opportunities") Opportunities
+
+                if user
+                    if user.role === "student"
+                        a(href="/student/dashboard") Student Dashboard
+                        a(href="/student/my-applications") Applications
+
+                    if user.role === "employer"
+                        a(href="/employer/dashboard") Employer Dashboard
+
+                    form(action="/logout" method="POST" style="display:inline")
+                        button(type="submit") Logout
+                else
+                    a(href="/login") Login
+                    a(href="/register") Register
 
         main.container
             block content

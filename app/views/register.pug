@@ -1,0 +1,29 @@
+extends layout
+
+block content
+    h1 Create Account
+
+    .opportunity-card
+        form(action="/register" method="POST")
+
+            label Full Name
+            input(type="text" name="name" required)
+
+            label Email
+            input(type="email" name="email" required)
+
+            label Password
+            input(type="password" name="password" minlength="8" required)
+
+            label Account Type
+            select(name="role" required)
+                option(value="student") Student
+                option(value="employer") Employer
+
+            label Company Name (Employers Only)
+            input(type="text" name="company_name")
+
+            button(type="submit") Register
+
+        p Already have an account?
+        a(href="/login") Login

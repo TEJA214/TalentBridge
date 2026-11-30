@@ -165,4 +165,65 @@ nav a:hover {
     background: #1d4ed8;
 }
 
+/* Employer Opportunity Form */
+
+.opportunity-card form input,
+.opportunity-card form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.opportunity-card form input:focus,
+.opportunity-card form select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* Opportunity Management Buttons */
+
+.opportunity-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.opportunity-actions form {
+    margin: 0;
+    padding: 0;
+}
+
+.opportunity-card .edit-button {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin: 0;
+}
+
+.opportunity-card .edit-button:hover {
+    background: #1d4ed8;
+}
+
+.opportunity-actions form .close-button {
+    background: #dc2626;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.opportunity-actions form .close-button:hover {
+    background: #b91c1c;
+}
+
 
