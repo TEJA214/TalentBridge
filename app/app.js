@@ -569,17 +569,61 @@ app.post("/employer/opportunities/close/:id", async function(req, res) {
 // Delete only owned opportunities without dependent records.
 app.post("/employer/opportunities/delete/:id", async (req, res) => {
     try {
+        const opportunityId = req.params.id;
+        const employerId = req.session?.user?.profile_id;
+
+        if (!employerId) {
+            return res.status(403).send("Access denied");
+        }
+
+        // Check opportunity ownership
+        const opportunities = await db.query(`
+            SELECT * FROM opportunities
+            WHERE opportunity_id = ? AND employer_id = ?
+        `, [opportunityId, employerId]);
+
+        if (opportunities.length === 0) {
+            return res.status(404).send("Opportunity not found");
+        }
+
+        // Check for existing applications
+        const applications = await db.query(`
+            SELECT * FROM applications
+            WHERE opportunity_id = ?
+        `, [opportunityId]);
+
+        if (applications.length > 0) {
+            return res.status(409).send(
+                "This opportunity has applications. Close it instead."
+            );
+        }
+
+        // Delete skill matching records
+        await db.query(`
+            DELETE FROM skill_matches
+            WHERE opportunity_id = ?
+        `, [opportunityId]);
+
+        // Delete associated opportunity skills
+        await db.query(`
+            DELETE FROM opportunity_skills
+            WHERE opportunity_id = ?
+        `, [opportunityId]);
+
+        // Delete the opportunity
         const result = await db.query(`
             DELETE FROM opportunities
             WHERE opportunity_id = ? AND employer_id = ?
-            AND NOT EXISTS (SELECT 1 FROM applications WHERE opportunity_id = opportunities.opportunity_id)
-            AND NOT EXISTS (SELECT 1 FROM opportunity_skills WHERE opportunity_id = opportunities.opportunity_id)
-            AND NOT EXISTS (SELECT 1 FROM skill_matches WHERE opportunity_id = opportunities.opportunity_id)
-        `, [req.params.id, req.session.user.profile_id]);
-        if (!result.affectedRows) return res.status(409).send("Opportunity not found or has related records. Close it instead.");
+        `, [opportunityId, employerId]);
+
+        if (!result.affectedRows) {
+            return res.status(409).send("Opportunity could not be deleted");
+        }
+
         res.redirect("/employer/dashboard");
+
     } catch (error) {
-        console.error(error);
+        console.error("Delete opportunity error:", error);
         res.status(500).send("Unable to delete opportunity");
     }
 });
@@ -736,7 +780,70 @@ app.post("/logout", (req, res) => {
         res.redirect("/login");
     });
 });
+app.post("/employer/opportunities/delete/:id", async function(req, res) {
+    try {
+        const opportunityId = req.params.id;
 
+        const employerId = req.session?.employer_id;
+
+        if (!employerId) {
+            return res.status(403).send("Access denied.");
+        }
+
+        const sql = `
+            DELETE FROM opportunities
+            WHERE opportunity_id = ?
+            AND employer_id = ?
+        `;
+
+        const result = await db.query(sql, [
+            opportunityId,
+            employerId
+        ]);
+
+        if (result.affectedRows === 0) {
+            return res.status(404).send("Opportunity not found.");
+        }
+
+        res.redirect("/employer-dashboard");
+
+    } catch (error) {
+        console.error("Delete error:", error);
+
+        res.status(500).send(
+            "Unable to delete opportunity."
+        );
+    }
+});
+app.post("/student/applications/withdraw/:id", async (req, res) => {
+    try {
+        const applicationId = req.params.id;
+        const studentId = req.session?.user?.profile_id;
+
+        if (!studentId) {
+            return res.status(403).send("Access denied");
+        }
+
+        const result = await db.query(`
+            DELETE FROM applications
+            WHERE application_id = ?
+            AND student_id = ?
+            AND application_status = 'applied'
+        `, [applicationId, studentId]);
+
+        if (result.affectedRows === 0) {
+            return res.status(409).send(
+                "Application not found or cannot be withdrawn."
+            );
+        }
+
+        res.redirect("/student/dashboard");
+
+    } catch (error) {
+        console.error("Withdraw application error:", error);
+        res.status(500).send("Unable to withdraw application");
+    }
+});
 // Start server
 app.listen(3000, function() {
     console.log("TalentBridge running at http://127.0.0.1:3000/");

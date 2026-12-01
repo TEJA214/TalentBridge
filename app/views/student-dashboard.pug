@@ -52,5 +52,8 @@ block content
                 h3= application.title
                 p Status: #{application.application_status}
                 p Applied: #{application.application_date}
+
+                form(action="/student/applications/withdraw/" + application.application_id method="POST" onsubmit="return confirm('Are you sure you want to withdraw this application?');")
+                    button.withdraw-btn(type="submit") Withdraw Application
     else
         p You have not submitted any applications yet.

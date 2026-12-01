@@ -1,3 +1,4 @@
+
 extends layout
 
 block content
@@ -47,8 +48,8 @@ block content
                         form(action="/employer/opportunities/close/" + opportunity.opportunity_id method="POST")
                             button.close-button(type="submit") Close
 
-                    form(action="/employer/opportunities/delete/" + opportunity.opportunity_id method="POST" onsubmit="return confirm('Are you sure you want to delete this opportunity?')")
-                        button.close-button(type="submit") Delete
+                    form(action="/employer/opportunities/delete/" + opportunity.opportunity_id method="POST" onsubmit="return confirm('Are you sure you want to delete this opportunity?');")
+                        button.delete-btn(type="submit") Delete
 
     else
         p You have not posted any opportunities yet.
